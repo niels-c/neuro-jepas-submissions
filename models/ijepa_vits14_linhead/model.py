@@ -7,7 +7,10 @@ import math
 from collections import OrderedDict
 
 import torch
-from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper, load_preprocess_images
+from brainscore_vision.model_helpers.activations.pytorch import (
+    PytorchWrapper,
+    load_preprocess_images,
+)
 from brainscore_vision.model_helpers.check_submission import check_models
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file
@@ -76,7 +79,9 @@ class TokenGrid(nn.Module):
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         side = math.isqrt(tokens.shape[1])
-        return tokens.transpose(1, 2).reshape(tokens.shape[0], tokens.shape[2], side, side)
+        return tokens.transpose(1, 2).reshape(
+            tokens.shape[0], tokens.shape[2], side, side
+        )
 
 
 def add_token_grids(model: nn.Module) -> None:
@@ -104,7 +109,9 @@ def get_model(name):
     add_token_grids(model)
     # The weights were trained with the ImageNet mean and std, the default of load_preprocess_images.
     preprocessing = functools.partial(load_preprocess_images, image_size=IMAGE_SIZE)
-    wrapper = PytorchWrapper(identifier="ijepa_vits14_linhead", model=model, preprocessing=preprocessing)
+    wrapper = PytorchWrapper(
+        identifier="ijepa_vits14_linhead", model=model, preprocessing=preprocessing
+    )
     wrapper.image_size = IMAGE_SIZE
     return wrapper
 

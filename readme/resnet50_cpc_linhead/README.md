@@ -70,7 +70,9 @@ model = timm.create_model("resnet50", num_classes=0, norm_layer="groupnorm1")
 model.fc = nn.Linear(model.head_hidden_size, 1000)
 model.load_state_dict(
     load_file(
-        hf_hub_download("niels-c/resnet50_cpc_linhead", "resnet50_cpc_linhead.safetensors")
+        hf_hub_download(
+            "niels-c/resnet50_cpc_linhead", "resnet50_cpc_linhead.safetensors"
+        )
     )
 )
 model.eval()

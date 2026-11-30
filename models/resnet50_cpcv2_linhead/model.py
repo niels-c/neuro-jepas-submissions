@@ -14,7 +14,10 @@ from collections import OrderedDict
 
 import timm
 import torch
-from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper, load_preprocess_images
+from brainscore_vision.model_helpers.activations.pytorch import (
+    PytorchWrapper,
+    load_preprocess_images,
+)
 from brainscore_vision.model_helpers.check_submission import check_models
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file
@@ -53,21 +56,27 @@ class PatchedResNet(nn.Module):
     def forward(self, images: torch.Tensor) -> torch.Tensor:
         stride = (images.shape[-1] - PATCH_SIZE) // (GRID_SIZE - 1)
         patches = images.unfold(-2, PATCH_SIZE, stride).unfold(-2, PATCH_SIZE, stride)
-        x = patches.movedim(1, 3).flatten(0, 2)  # (B * G * G, 3, P, P), row-major over the grid
+        x = patches.movedim(1, 3).flatten(
+            0, 2
+        )  # (B * G * G, 3, P, P), row-major over the grid
         x = self.conv1(x)
         self.grid.conv1(self.to_mosaic(x))
         x = self.maxpool(self.act1(self.bn1(x)))
         for stage in STAGES[1:]:
             x = getattr(self, stage)(x)
             self.grid[stage](self.to_mosaic(x))
-        features = self.global_pool(x).view(len(images), GRID_SIZE * GRID_SIZE, -1).mean(dim=1)
+        features = (
+            self.global_pool(x).view(len(images), GRID_SIZE * GRID_SIZE, -1).mean(dim=1)
+        )
         return self.fc(features)
 
     @staticmethod
     def to_mosaic(features: torch.Tensor) -> torch.Tensor:
         _, channels, height, width = features.shape
         features = features.view(-1, GRID_SIZE, GRID_SIZE, channels, height, width)
-        return features.permute(0, 3, 1, 4, 2, 5).reshape(-1, channels, GRID_SIZE * height, GRID_SIZE * width)
+        return features.permute(0, 3, 1, 4, 2, 5).reshape(
+            -1, channels, GRID_SIZE * height, GRID_SIZE * width
+        )
 
 
 def load_model() -> nn.Module:
@@ -90,7 +99,9 @@ def get_model(name):
     model = load_model()  # head at backbone.fc, logits
     # The weights were trained with the ImageNet mean and std, the default of load_preprocess_images.
     preprocessing = functools.partial(load_preprocess_images, image_size=IMAGE_SIZE)
-    wrapper = PytorchWrapper(identifier="resnet50_cpcv2_linhead", model=model, preprocessing=preprocessing)
+    wrapper = PytorchWrapper(
+        identifier="resnet50_cpcv2_linhead", model=model, preprocessing=preprocessing
+    )
     wrapper.image_size = IMAGE_SIZE
     return wrapper
 

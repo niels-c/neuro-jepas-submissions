@@ -93,7 +93,8 @@ model = ViTS()
 model.load_state_dict(
     load_file(
         hf_hub_download(
-            "niels-c/ijepa_vits14_linhead_400ep", "ijepa_vits14_linhead_400ep.safetensors"
+            "niels-c/ijepa_vits14_linhead_400ep",
+            "ijepa_vits14_linhead_400ep.safetensors",
         )
     )
 )
