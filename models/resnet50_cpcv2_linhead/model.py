@@ -48,10 +48,11 @@ class PatchedResNet(nn.Module):
     def __init__(self):
         super().__init__()
         resnet = timm.create_model("resnet50", num_classes=0, norm_layer="groupnorm1")
+        # Registered first so that fc stays the last module, which Brain-Score records as the layer "logits".
+        self.grid = nn.ModuleDict({stage: nn.Identity() for stage in STAGES})
         for name, module in resnet.named_children():
             self.add_module(name, module)
         self.fc = nn.Linear(resnet.head_hidden_size, NUM_CLASSES)
-        self.grid = nn.ModuleDict({stage: nn.Identity() for stage in STAGES})
 
     def forward(self, images: torch.Tensor) -> torch.Tensor:
         stride = (images.shape[-1] - PATCH_SIZE) // (GRID_SIZE - 1)
