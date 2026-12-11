@@ -108,7 +108,7 @@ def load_model() -> nn.Module:
 
     weights = load_file(hf_hub_download(repo_id=REPO_ID, filename=FILENAME))
     backbone = HybridViT()
-    backbone.load_state_dict(weights["backbone"])
+    backbone.load_state_dict(weights)
     return nn.Sequential(OrderedDict(backbone=backbone)).eval()
 
 
