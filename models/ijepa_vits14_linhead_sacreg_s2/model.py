@@ -1,6 +1,6 @@
 """
 Model definition of an I-JEPA ViT-S/14 model with SACReg (official recipe) for submission to Brain-Score.
-Seed 1 run, under its own identifier so that Brain-Score does not reuse the cached activations of the seed 0 run.
+Seed 2 run, under its own identifier so that Brain-Score does not reuse the cached activations of the seed 0 run.
 """
 
 import functools
@@ -24,8 +24,8 @@ from torch import nn
 NUM_LAYERS = 12
 NUM_CLASSES = 1000
 IMAGE_SIZE = 224
-REPO_ID = "niels-c/ijepa_vits14_linhead_abl_official_sacreg_s1"
-FILENAME = "ijepa_vits14_linhead_abl_official_sacreg_s1.safetensors"
+REPO_ID = "niels-c/ijepa_vits14_linhead_sacreg_s2"
+FILENAME = "ijepa_vits14_linhead_sacreg_s2.safetensors"
 
 
 class ViTS(VisionTransformer):
@@ -105,13 +105,13 @@ def add_token_grids(model: nn.Module) -> None:
 
 
 def get_model(name):
-    assert name == "ijepa_vits14_linhead_abl_official_sacreg_s1"
+    assert name == "ijepa_vits14_linhead_sacreg_s2"
     model = load_model()  # head at backbone.fc, logits
     add_token_grids(model)
     # The weights were trained with the ImageNet mean and std, the default of load_preprocess_images.
     preprocessing = functools.partial(load_preprocess_images, image_size=IMAGE_SIZE)
     wrapper = PytorchWrapper(
-        identifier="ijepa_vits14_linhead_abl_official_sacreg_s1",
+        identifier="ijepa_vits14_linhead_sacreg_s2",
         model=model,
         preprocessing=preprocessing,
     )
@@ -120,7 +120,7 @@ def get_model(name):
 
 
 def get_layers(name):
-    assert name == "ijepa_vits14_linhead_abl_official_sacreg_s1"
+    assert name == "ijepa_vits14_linhead_sacreg_s2"
     # Outputs of the transformer blocks as grids.
     return [f"backbone.blocks.{i}.grid" for i in range(NUM_LAYERS)] + ["backbone.fc"]
 

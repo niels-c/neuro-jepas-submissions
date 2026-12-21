@@ -23,8 +23,8 @@ from torch import nn
 NUM_LAYERS = 12
 NUM_CLASSES = 1000
 IMAGE_SIZE = 224
-REPO_ID = "niels-c/ijepa_vits14_linhead_abl_official_sacreg"
-FILENAME = "ijepa_vits14_linhead_abl_official_sacreg.safetensors"
+REPO_ID = "niels-c/ijepa_vits14_linhead_sacreg"
+FILENAME = "ijepa_vits14_linhead_sacreg.safetensors"
 
 
 class ViTS(VisionTransformer):
@@ -104,13 +104,13 @@ def add_token_grids(model: nn.Module) -> None:
 
 
 def get_model(name):
-    assert name == "ijepa_vits14_linhead_abl_official_sacreg"
+    assert name == "ijepa_vits14_linhead_sacreg"
     model = load_model()  # head at backbone.fc, logits
     add_token_grids(model)
     # The weights were trained with the ImageNet mean and std, the default of load_preprocess_images.
     preprocessing = functools.partial(load_preprocess_images, image_size=IMAGE_SIZE)
     wrapper = PytorchWrapper(
-        identifier="ijepa_vits14_linhead_abl_official_sacreg",
+        identifier="ijepa_vits14_linhead_sacreg",
         model=model,
         preprocessing=preprocessing,
     )
@@ -119,7 +119,7 @@ def get_model(name):
 
 
 def get_layers(name):
-    assert name == "ijepa_vits14_linhead_abl_official_sacreg"
+    assert name == "ijepa_vits14_linhead_sacreg"
     # Outputs of the transformer blocks as grids.
     return [f"backbone.blocks.{i}.grid" for i in range(NUM_LAYERS)] + ["backbone.fc"]
 
