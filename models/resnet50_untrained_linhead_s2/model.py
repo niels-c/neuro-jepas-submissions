@@ -22,7 +22,7 @@ from torch import nn
 # Please load your pytorch model for usage in CPU. There won't be GPUs available for scoring your model.
 # If the model requires a GPU, contact the brain-score team directly.
 
-REPO_ID = "niels-c/resnet50_untrained_linhead_s2"
+REPO_ID = "niels-c/resnet50_untrained_linhead"
 FILENAME = "resnet50_untrained_linhead_s2.safetensors"
 
 

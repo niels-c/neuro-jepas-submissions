@@ -24,7 +24,7 @@ from torch import nn
 NUM_LAYERS = 12
 NUM_CLASSES = 1000
 IMAGE_SIZE = 224
-REPO_ID = "niels-c/ijepa_vits14_linhead_sacreg_s2"
+REPO_ID = "niels-c/ijepa_vits14_linhead_sacreg"
 FILENAME = "ijepa_vits14_linhead_sacreg_s2.safetensors"
 
 

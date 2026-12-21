@@ -24,7 +24,7 @@ from torch import nn
 NUM_LAYERS = 12
 NUM_CLASSES = 1000
 IMAGE_SIZE = 224
-REPO_ID = "niels-c/vits14_supervised_linhead_s1"
+REPO_ID = "niels-c/vits14_supervised_linhead"
 FILENAME = "vits14_supervised_linhead_s1.safetensors"
 
 

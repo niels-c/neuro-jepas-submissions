@@ -2,7 +2,7 @@
 Resnet-50 iJEPACNN model for Brain-Score submission.
 Seed 2 run, under its own identifier so that Brain-Score does not reuse the cached activations of the seed 0 run.
 
-Checkpoint from https://huggingface.co/niels-c/resnet50_ijepacnn_linhead_s2.
+Checkpoint from https://huggingface.co/niels-c/resnet50_ijepacnn_linhead.
 """
 
 import functools
@@ -18,7 +18,7 @@ from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file
 from torch import nn
 
-REPO_ID = "niels-c/resnet50_ijepacnn_linhead_s2"
+REPO_ID = "niels-c/resnet50_ijepacnn_linhead"
 FILENAME = "resnet50_ijepacnn_linhead_s2.safetensors"
 
 
