@@ -34,9 +34,7 @@ def load_model():
         nn.Module: A Sequential of "backbone", a ResNet-50 whose layer fc is the linear head (logits), in eval mode.
     """
 
-    weights = load_file(
-        hf_hub_download(repo_id=REPO_ID, filename=FILENAME)
-    )
+    weights = load_file(hf_hub_download(repo_id=REPO_ID, filename=FILENAME))
     backbone = torchvision.models.resnet50(weights=None)
     backbone.load_state_dict(weights)
     return nn.Sequential(OrderedDict(backbone=backbone)).eval()

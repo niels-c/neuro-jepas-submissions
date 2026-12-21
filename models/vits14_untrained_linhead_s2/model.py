@@ -111,7 +111,9 @@ def get_model(name):
     # The linear head was trained with the ImageNet mean and std, the default of load_preprocess_images.
     preprocessing = functools.partial(load_preprocess_images, image_size=IMAGE_SIZE)
     wrapper = PytorchWrapper(
-        identifier="vits14_untrained_linhead_s2", model=model, preprocessing=preprocessing
+        identifier="vits14_untrained_linhead_s2",
+        model=model,
+        preprocessing=preprocessing,
     )
     wrapper.image_size = IMAGE_SIZE
     return wrapper
